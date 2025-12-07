@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include("partials/header.ejs") %>
+    <title>Login</title>
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+  <h1 class="text-center bg-primary p-5 text-white m-0">Famous Quotes</h1>
+
+  <%- include("partials/nav.ejs") %>
+
+    <main class="container py-4 flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="h4 mb-0 text-center">Login</h2>
+                    </div>
+
+                    <div class="card-body">
+
+                        <% if (error) { %>
+                            <div class="alert alert-danger text-center" role="alert">
+                                <%= error %>
+                            </div>
+                        <% } %>
+
+                        <form action="/login" method="POST" class="text-start">
+                            <!-- Username -->
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Username</label>
+                                <div class="loginDiv">
+                                    <input type="text" id="username" name="username" class="form-control" required>
+                                    <span class="bi bi-person loginIcon"></span>
+                                </div>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="mb-3">
+                                <label for="pwd" class="form-label">Password</label>
+                                <div class="loginDiv">
+                                    <input type="password" id="pwd" name="password" class="form-control" required>
+                                    <span class="bi bi-eye loginIcon" id="eyeIcon"></span>
+                                </div>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Login</button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-auto">
+        <%- include("partials/footer.ejs") %>
+    </footer>
+
+    <script src="/js/login.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include("partials/header.ejs") %>
+  <title>Update Author</title>
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+  <h1 class="text-center bg-primary p-5 text-white m-0">Famous Quotes</h1>
+
+  <%- include("partials/nav.ejs") %>
+
+  <main class="container py-4 flex-grow-1">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h2 class="h4 mb-0">Update Author</h2>
+          </div>
+
+          <div class="card-body">
+            <form action="/updateAuthor" method="POST">
+              <!-- Hidden Author ID -->
+              <input type="hidden" name="authorId" value="<%= author.authorId %>">
+
+              <!-- First Name -->
+              <div class="mb-3">
+                <label for="fn" class="form-label">First Name</label>
+                <input
+                  type="text"
+                  id="fn"
+                  name="firstName"
+                  class="form-control"
+                  value="<%= author.firstName %>"
+                  required>
+              </div>
+
+              <!-- Last Name -->
+              <div class="mb-3">
+                <label for="ln" class="form-label">Last Name</label>
+                <input
+                  type="text"
+                  id="ln"
+                  name="lastName"
+                  class="form-control"
+                  value="<%= author.lastName %>"
+                  required>
+              </div>
+
+              <!-- Date of Birth -->
+              <div class="mb-3">
+                <label for="dob" class="form-label">Date of Birth</label>
+                <input
+                  type="date"
+                  id="dob"
+                  name="dob"
+                  class="form-control"
+                  value="<%= author.dob && author.dob !== '0000-00-00' ? author.dob : '' %>">
+              </div>
+
+              <!-- Date of Death -->
+              <div class="mb-3">
+                <label for="dod" class="form-label">Date of Death</label>
+                <input
+                  type="date"
+                  id="dod"
+                  name="dod"
+                  class="form-control"
+                  value="<%= author.dod && author.dod !== '0000-00-00' ? author.dod : '' %>">
+              </div>
+
+              <!-- Sex -->
+              <div class="mb-3">
+                <span class="form-label d-block mb-1">Sex</span>
+                <div class="form-check form-check-inline">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    id="sexMale"
+                    name="sex"
+                    value="M"
+                    <%= author.sex === 'M' ? 'checked' : '' %>>
+                  <label class="form-check-label" for="sexMale">Male</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    id="sexFemale"
+                    name="sex"
+                    value="F"
+                    <%= author.sex === 'F' ? 'checked' : '' %>>
+                  <label class="form-check-label" for="sexFemale">Female</label>
+                </div>
+              </div>
+
+              <!-- Profession -->
+              <div class="mb-3">
+                <label for="profession" class="form-label">Profession</label>
+                <input
+                  type="text"
+                  id="profession"
+                  name="profession"
+                  class="form-control"
+                  value="<%= author.profession %>">
+              </div>
+
+              <!-- Country -->
+              <div class="mb-3">
+                <label for="country" class="form-label">Country</label>
+                <input
+                  type="text"
+                  id="country"
+                  name="country"
+                  class="form-control"
+                  value="<%= author.country %>">
+              </div>
+
+              <!-- Portrait URL -->
+              <div class="mb-3">
+                <label for="portrait" class="form-label">Portrait URL</label>
+                <input
+                  type="text"
+                  id="portrait"
+                  name="portrait"
+                  class="form-control"
+                  value="<%= author.portrait %>">
+              </div>
+
+              <!-- Biography -->
+              <div class="mb-3">
+                <label for="biography" class="form-label">Biography</label>
+                <textarea
+                  id="biography"
+                  name="biography"
+                  class="form-control"
+                  rows="4"><%= author.biography %></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Update Author</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-auto">
+    <%- include("partials/footer.ejs") %>
+  </footer>
+
+</body>
+</html>

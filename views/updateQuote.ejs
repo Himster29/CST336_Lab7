@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include("partials/header.ejs") %>
+        <title>Adding New Author</title>
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+  <h1 class="text-center bg-primary p-5 text-white m-0">Famous Quotes</h1>
+
+  <%- include("partials/nav.ejs") %>
+
+    <main class="container py-4 flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="h4 mb-0">Update Author</h2>
+                    </div>
+
+                    <div class="card-body">
+                        <form action="/updateQuote" method="POST">
+                            <!-- Hidden Quote ID -->
+                            <input type="hidden" name="quoteId" value="<%= quote.quoteId %>">
+
+                            <!-- Quote -->
+                            <div class="mb-3">
+                                <label for="quote" class="form-label">Quote</label>
+                                <textarea id="quote" name="quote" class="form-control" rows="3" required><%= quote.quote %></textarea>
+                            </div>
+
+                            <!-- Author -->
+                            <div class="mb-3">
+                                <label for="authorId" class="form-label">Author</label>
+                                <select id="authorId" name="authorId" class="form-select" required>
+                                    <% authors.forEach(a=> { %>
+                                        <option value="<%= a.authorId %>" <%= a.authorId === quote.authorId ? 'selected' : '' %>>
+                                            <%= a.firstName %>
+                                                <%= a.lastName %>
+                                        </option>
+                                        <% }) %>
+                                </select>
+                            </div>
+
+                            <!-- Category -->
+                            <div class="mb-3">
+                                <label for="category" class="form-label">Category</label>
+                                <select id="category" name="category" class="form-select" required>
+                                    <% categories.forEach(c=> { %>
+                                        <option value="<%= c.category %>" <%= c.category === quote.category ? 'selected' : '' %>>
+                                            <%= c.category %>
+                                        </option>
+                                        <% }) %>
+                                </select>
+                            </div>
+
+                            <!-- Likes -->
+                            <div class="mb-3">
+                                <label for="likes" class="form-label">Likes</label>
+                                <input type="number" id="likes" name="likes" class="form-control" value="<%= quote.likes %>" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Update Quote</button>
+
+                        </form>
+    </main>
+
+    <footer class="mt-auto">
+        <%- include("partials/footer.ejs") %>
+    </footer>
+
+</body>
+
+</html>

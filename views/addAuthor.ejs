@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include("partials/header.ejs") %>
+        <title>Adding New Author</title>
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+  <h1 class="text-center bg-primary p-5 text-white m-0">Famous Quotes</h1>
+
+  <%- include("partials/nav.ejs") %>
+
+    <main class="container py-4 flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="h4 mb-0">Add New Author</h2>
+                    </div>
+
+                    <div class="card-body">
+                        <form action="/addAuthor" method="POST">
+
+                            <!-- First Name -->
+                            <div class="mb-3">
+                                <label for="fn" class="form-label">First Name</label>
+                                <input type="text" id="fn" name="fn" class="form-control" required>
+                            </div>
+
+                            <!-- Last Name -->
+                            <div class="mb-3">
+                                <label for="ln" class="form-label">Last Name</label>
+                                <input type="text" id="ln" name="ln" class="form-control" required>
+                            </div>
+
+                            <!-- Date of Birth -->
+                            <div class="mb-3">
+                                <label for="dob" class="form-label">Date of Birth</label>
+                                <input type="date" id="dob" name="dob" class="form-control">
+                            </div>
+
+                            <!-- Date of Death -->
+                            <div class="mb-3">
+                                <label for="dod" class="form-label">Date of Death</label>
+                                <input type="date" id="dod" name="dod" class="form-control">
+                            </div>
+
+                            <!-- Sex -->
+                            <div class="mb-3">
+                                <span class="form-label d-block mb-1">Sex</span>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" id="sexMale" name="sex" value="Male">
+                                    <label class="form-check-label" for="sexMale">Male</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" id="sexFemale" name="sex"
+                                        value="Female">
+                                    <label class="form-check-label" for="sexFemale">Female</label>
+                                </div>
+                            </div>
+
+                            <!-- Profession -->
+                            <div class="mb-3">
+                                <label for="profession" class="form-label">Profession</label>
+                                <input type="text" id="profession" name="profession" class="form-control">
+                            </div>
+
+                            <!-- Country -->
+                            <div class="mb-3">
+                                <label for="country" class="form-label">Country</label>
+                                <input type="text" id="country" name="country" class="form-control">
+                            </div>
+
+                            <!-- Portrait URL -->
+                            <div class="mb-3">
+                                <label for="portraitURL" class="form-label">Portrait URL</label>
+                                <input type="text" id="portraitURL" name="portraitURL" class="form-control">
+                            </div>
+
+                            <!-- Biography -->
+                            <div class="mb-3">
+                                <label for="biography" class="form-label">Biography</label>
+                                <textarea id="biography" name="biography" class="form-control" rows="4"></textarea>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="d-flex justify-content-between">
+                                <a href="/" class="btn btn-outline-secondary">
+                                    ← Back to Home
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    Add Author
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-auto">
+        <%- include("partials/footer.ejs") %>
+    </footer>
+
+</body>
+
+</html>
